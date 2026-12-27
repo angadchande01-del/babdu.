@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160812">
+  <title>For Vaishnavi ♡</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <nav class="topbar"><span class="brand">A little something <i>for you</i></span><span class="nav-heart">♥</span></nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MADE WITH ALL MY LOVE</p>
+      <h1>Hey, Vaishnavi<span class="pink">.</span></h1>
+      <p class="hero-subtitle">My favourite girl. My little world. My BABDUUU ♡</p>
+      <p class="date-line">October 2026 <span>—</span> the beginning of our forever.</p>
+      <button class="primary-btn" id="surpriseBtn">Open your surprise <span>♡</span></button>
+      <div class="scroll-note">SCROLL TO OUR MEMORIES <span>↓</span></div>
+    </section>
+
+    <section class="story section-wrap" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">LITTLE MOMENTS, BIG FEELINGS</p>
+        <h2>Our beautiful memories <span>♡</span></h2>
+        <p>Every picture holds a memory. Every memory has you.</p>
+      </div>
+      <div class="gallery">
+        {% for n in range(1, 6) %}
+        <article class="photo-card">
+          <div class="photo-frame">
+            <img src="{{ url_for('static', filename='photos/photo' ~ n ~ '.jpeg') }}"
+                 alt="Our memory {{ n }}"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="photo-placeholder"><span>♡</span><small>Add photo {{ n }}</small></div>
+          </div>
+          <div class="photo-caption"><span>OUR MEMORY {{ n }}</span><p>{{ ['My favourite smile','My happy place','The little things','Forever memories','My person'][n-1] }}</p></div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="letter-section section-wrap">
+      <div class="letter-card">
+        <p class="eyebrow">A LITTLE APOLOGY, FROM MY HEART</p>
+        <h2>I'm truly sorry, BABDUUU</h2>
+        <p class="letter-copy">
+          Vaishnavi, I'm sorry for the moments I hurt you, upset you, or made you feel
+          anything less than loved. I know that saying sorry doesn't magically fix
+          everything, and I don't expect it to. I want to understand how you feel,
+          listen without arguing, and show you through my actions that you matter to me.
+        </p>
+        <p class="letter-copy">
+          You deserve kindness, patience, respect, and effort—not just on special days,
+          but every day. I can't promise I'll never make a mistake, but I can promise
+          to keep learning, communicate better, and never take what we have for granted.
+        </p>
+        <p class="signature">I'm sorry, my love. I love you. <span>♡</span></p>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <p class="eyebrow">CHEERS TO OUR TWO MONTHS</p>
+      <h2>Two months of us, and so many memories still to make.</h2>
+      <p>Happy anniversary, BABDUUU. Here's to more dates, silly laughs, warm hugs, little adventures, and choosing each other every day.</p>
+      <button class="outline-btn" id="finalBtn">Read my anniversary wish ♥</button>
+    </section>
+  </main>
+
+  <footer>Made with love, just for you <span>♥</span></footer>
+
+  <div class="modal" id="surpriseModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-btn" data-close="surpriseModal" aria-label="Close">×</button>
+      <div class="big-heart">♥</div>
+      <p class="eyebrow">HAPPY TWO MONTHS, MY LOVE</p>
+      <h2>Our little love story</h2>
+      <p>Two months ago, we began making memories together. Since then, your smile has become one of my favourite sights, your messages one of my favourite notifications, and our little moments something I never want to take for granted.</p>
+      <p class="modal-sign">Happy 2-month anniversary, Vaishnavi ♡</p>
+    </div>
+  </div>
+
+  <div class="modal" id="anniversaryModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close-btn" data-close="anniversaryModal" aria-label="Close">×</button>
+      <div class="big-heart">💝</div>
+      <p class="eyebrow">JUST FOR MY BABDUUU</p>
+      <h2>My anniversary wish</h2>
+      <p>I hope we keep growing together—with honest conversations, silly jokes, little surprises, patience, trust, and lots of love. Thank you for being part of my life and for making these two months special.</p>
+      <p class="modal-sign">More memories, more smiles, more us. I love you, BABDUUU! ♡</p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
